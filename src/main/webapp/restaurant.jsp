@@ -113,11 +113,46 @@
         .brand:hover .logo { transform: rotate(-12deg) scale(1.08); }
         .brand-name { font-size: 27px; font-weight: 800; letter-spacing: -1.3px; }
         .brand-name span { color: var(--pri); }
-        .location-box { display: flex; align-items: center; gap: 10px; flex: 1; margin-left: 18px; cursor: pointer; min-width: 0; }
+        .location-box { display: flex; align-items: center; gap: 10px; flex: 1; margin-left: 18px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 12px; color: inherit; background: transparent; text-align: left; cursor: pointer; transition: background .2s; }
+        .location-box:hover { background: var(--pri-l); }
         .location-icon { color: var(--pri); font-size: 23px; }
-        .location-details { display: flex; flex-direction: column; gap: 3px; }
+        .location-details { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
         .location-details strong { font-size: 13px; border-bottom: 2px solid var(--pri); width: fit-content; }
-        .location-details span { font-size: 12px; color: var(--mut); }
+        .location-details span { max-width: 230px; overflow: hidden; color: var(--mut); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+        .location-chevron { color: var(--pri); font-size: 13px; }
+        .location-overlay[hidden] { display: none; }
+        .location-overlay { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: rgba(15,11,18,.62); backdrop-filter: blur(5px); }
+        .location-dialog { width: min(100%, 500px); max-height: min(680px, calc(100vh - 40px)); overflow: auto; padding: 26px; border: 1px solid rgba(255,255,255,.65); border-radius: 22px; background: #fff; box-shadow: 0 30px 90px rgba(0,0,0,.32); animation: fadeUp .22s both; }
+        .location-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+        .location-dialog h2 { margin: 0; font-size: 25px; letter-spacing: -.7px; }
+        .location-dialog-intro { margin: 7px 0 19px; color: var(--mut); font-size: 13px; line-height: 1.6; }
+        .location-close { width: 36px; height: 36px; flex: 0 0 auto; border: 1px solid var(--bd); border-radius: 11px; color: var(--ink); background: white; font-size: 21px; line-height: 1; }
+        .location-close:hover { color: var(--pri); background: var(--pri-l); }
+        .location-form { display: flex; gap: 9px; }
+        .location-input-wrap { position: relative; flex: 1; min-width: 0; }
+        .location-input-wrap::before { position: absolute; top: 50%; left: 14px; color: var(--mut); content: "⌕"; font-size: 20px; transform: translateY(-53%); }
+        .location-input { width: 100%; height: 48px; padding: 0 13px 0 40px; border: 1px solid var(--bd); border-radius: 11px; color: var(--ink); background: #fff; outline: 0; font-size: 13px; }
+        .location-input:focus { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(255,82,0,.12); }
+        .location-submit { flex: 0 0 auto; padding: 0 15px; border: 0; border-radius: 11px; color: white; background: var(--pri); font-size: 12px; font-weight: 700; }
+        .location-submit:hover { background: #e84900; }
+        .location-current { display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 12px; padding: 13px; border: 1px solid #f3e7df; border-radius: 12px; color: var(--ink); background: #fffaf7; text-align: left; }
+        .location-current:hover { border-color: #ffc9ad; background: #fff5ee; }
+        .current-icon { width: 36px; height: 36px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 11px; color: var(--pri); background: var(--pri-l); font-size: 19px; }
+        .location-current strong, .location-current small { display: block; }
+        .location-current strong { font-size: 13px; }
+        .location-current small { margin-top: 3px; color: var(--mut); font-size: 11px; }
+        .suggestion-heading { margin: 22px 0 9px; color: var(--mut); font-size: 11px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+        .location-suggestions { display: grid; gap: 5px; }
+        .location-suggestion { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 9px; border: 0; border-radius: 10px; color: var(--ink); background: white; text-align: left; }
+        .location-suggestion:hover { background: #faf7f5; }
+        .suggestion-pin { width: 30px; color: var(--pri); text-align: center; font-size: 17px; }
+        .location-suggestion strong, .location-suggestion small { display: block; }
+        .location-suggestion strong { font-size: 12px; }
+        .location-suggestion small { margin-top: 3px; color: var(--mut); font-size: 10px; }
+        .location-empty { display: none; padding: 13px 8px; color: var(--mut); font-size: 12px; }
+        .location-status { min-height: 18px; margin: 12px 0 0; color: var(--mut); font-size: 11px; line-height: 1.5; }
+        .location-status.error { color: #b42318; }
+        body.location-open { overflow: hidden; }
         .nav-menu { display: flex; align-items: center; gap: 24px; }
         .nav-item { position: relative; font-size: 14px; font-weight: 700; color: #41434a; white-space: nowrap; transition: .25s; }
         .nav-item::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--pri); transition: .3s; }
@@ -306,13 +341,15 @@
             </a>
 
             <!-- DELIVERY LOCATION -->
-            <div class="location-box">
-                <div class="location-icon">&#8982;</div>
-                <div class="location-details">
+            <button type="button" class="location-box" id="locationTrigger"
+                    aria-haspopup="dialog" aria-controls="locationDialog" aria-expanded="false">
+                <span class="location-icon" aria-hidden="true">&#8982;</span>
+                <span class="location-details">
                     <strong>Delivering to</strong>
-                    <span>Bengaluru, Karnataka</span>
-                </div>
-            </div>
+                    <span id="deliveryLocation">Bengaluru, Karnataka</span>
+                </span>
+                <span class="location-chevron" aria-hidden="true">&#9662;</span>
+            </button>
 
             <!-- NAVIGATION LINKS -->
             <div class="nav-menu">
@@ -324,7 +361,7 @@
                 <% if (loggedUser == null) { %>
                     <a href="login.html" class="signin-button">Sign In</a>
                 <% } else { %>
-                    <a href="profile.jsp" class="nav-item">Hi, <%= loggedUser.getName() %></a>
+                    <a href="profile.jsp" class="nav-item">Hi <%= loggedUser.getName() %></a>
                     <a href="logout" class="signin-button">Logout</a>
                 <% } %>
             </div>
@@ -332,6 +369,51 @@
         </nav>
     </header>
 
+    <div class="location-overlay" id="locationDialog" hidden>
+        <section class="location-dialog" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
+            <div class="location-dialog-head">
+                <div>
+                    <h2 id="locationTitle">Choose your location</h2>
+                    <p class="location-dialog-intro">Set a delivery area on this device. Choose a Bengaluru area or enter your location.</p>
+                </div>
+                <button type="button" class="location-close" id="locationClose" aria-label="Close location picker">&times;</button>
+            </div>
+            <form class="location-form" id="locationForm">
+                <div class="location-input-wrap">
+                    <input class="location-input" id="locationSearch" type="search" autocomplete="street-address"
+                           placeholder="Search area, street or pincode" aria-label="Search or enter a delivery location">
+                </div>
+                <button class="location-submit" type="submit">Set location</button>
+            </form>
+            <button type="button" class="location-current" id="useCurrentLocation">
+                <span class="current-icon" aria-hidden="true">&#10148;</span>
+                <span><strong>Use my current location</strong><small>Uses your browser's location permission; coordinates stay on this device.</small></span>
+            </button>
+            <h3 class="suggestion-heading">Popular in Bengaluru</h3>
+            <div class="location-suggestions" id="locationSuggestions">
+                <button type="button" class="location-suggestion" data-location="Indiranagar, Bengaluru">
+                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Indiranagar</strong><small>Bengaluru, Karnataka</small></span>
+                </button>
+                <button type="button" class="location-suggestion" data-location="Koramangala, Bengaluru">
+                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Koramangala</strong><small>Bengaluru, Karnataka</small></span>
+                </button>
+                <button type="button" class="location-suggestion" data-location="Whitefield, Bengaluru">
+                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Whitefield</strong><small>Bengaluru, Karnataka</small></span>
+                </button>
+                <button type="button" class="location-suggestion" data-location="Jayanagar, Bengaluru">
+                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Jayanagar</strong><small>Bengaluru, Karnataka</small></span>
+                </button>
+                <button type="button" class="location-suggestion" data-location="HSR Layout, Bengaluru">
+                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>HSR Layout</strong><small>Bengaluru, Karnataka</small></span>
+                </button>
+                <button type="button" class="location-suggestion" data-location="Malleshwaram, Bengaluru">
+                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Malleshwaram</strong><small>Bengaluru, Karnataka</small></span>
+                </button>
+            </div>
+            <div class="location-empty" id="locationEmpty">No matching areas. Enter your full location and select “Set location”.</div>
+            <p class="location-status" id="locationStatus" role="status" aria-live="polite"></p>
+        </section>
+    </div>
 
     <!-- ==============================
          HERO SECTION (shown ONLY on this home page)
@@ -559,6 +641,129 @@
         const grid = $("restaurantGrid");
         const links = () => document.querySelectorAll(".restaurant-link");
 
+        // DELIVERY LOCATION
+        const locationTrigger = $("locationTrigger");
+        const locationDialog = $("locationDialog");
+        const locationInput = $("locationSearch");
+        const locationStatus = $("locationStatus");
+        const locationOptions = [...document.querySelectorAll(".location-suggestion")];
+        const locationStorageKey = "quickbite.deliveryLocation";
+
+        try {
+            const savedLocation = localStorage.getItem(locationStorageKey);
+            if (savedLocation) $("deliveryLocation").textContent = savedLocation;
+        } catch (error) {
+            console.warn("Could not restore the saved delivery location.", error);
+        }
+
+        function closeLocationPicker() {
+            locationDialog.hidden = true;
+            document.body.classList.remove("location-open");
+            locationTrigger.setAttribute("aria-expanded", "false");
+            locationTrigger.focus();
+        }
+
+        function saveDeliveryLocation(value) {
+            const location = value.trim().replace(/\s+/g, " ");
+            if (!location) {
+                locationStatus.textContent = "Enter a location or choose one of the suggested areas.";
+                locationStatus.classList.add("error");
+                locationInput.focus();
+                return;
+            }
+
+            $("deliveryLocation").textContent = location;
+            try {
+                localStorage.setItem(locationStorageKey, location);
+                locationStatus.textContent = "Delivery location saved on this device.";
+                locationStatus.classList.remove("error");
+            } catch (error) {
+                console.warn("Could not save the delivery location.", error);
+                locationStatus.textContent = "Location selected for this visit, but could not be saved in this browser.";
+                locationStatus.classList.add("error");
+            }
+            closeLocationPicker();
+        }
+
+        function filterLocationOptions() {
+            const query = locationInput.value.trim().toLowerCase();
+            let visible = 0;
+            locationOptions.forEach(option => {
+                const matches = !query || option.dataset.location.toLowerCase().includes(query);
+                option.hidden = !matches;
+                if (matches) visible++;
+            });
+            $("locationEmpty").style.display = visible ? "none" : "block";
+        }
+
+        locationTrigger.addEventListener("click", () => {
+            locationStatus.textContent = "";
+            locationStatus.classList.remove("error");
+            locationInput.value = "";
+            filterLocationOptions();
+            locationDialog.hidden = false;
+            document.body.classList.add("location-open");
+            locationTrigger.setAttribute("aria-expanded", "true");
+            locationInput.focus();
+        });
+        $("locationClose").addEventListener("click", closeLocationPicker);
+        locationDialog.addEventListener("click", event => {
+            if (event.target === locationDialog) closeLocationPicker();
+        });
+        document.addEventListener("keydown", event => {
+            if (locationDialog.hidden) return;
+            if (event.key === "Escape") {
+                closeLocationPicker();
+                return;
+            }
+            if (event.key === "Tab") {
+                const focusable = [...locationDialog.querySelectorAll("button:not(:disabled), input:not(:disabled)")];
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        locationInput.addEventListener("input", filterLocationOptions);
+        $("locationForm").addEventListener("submit", event => {
+            event.preventDefault();
+            saveDeliveryLocation(locationInput.value);
+        });
+        locationOptions.forEach(option => {
+            option.addEventListener("click", () => saveDeliveryLocation(option.dataset.location));
+        });
+        $("useCurrentLocation").addEventListener("click", event => {
+            const button = event.currentTarget;
+            if (!navigator.geolocation) {
+                locationStatus.textContent = "Your browser does not support current location. Enter an area or choose a suggestion.";
+                locationStatus.classList.add("error");
+                return;
+            }
+            button.disabled = true;
+            locationStatus.textContent = "Requesting your location permission...";
+            locationStatus.classList.remove("error");
+            navigator.geolocation.getCurrentPosition(position => {
+                button.disabled = false;
+                const latitude = position.coords.latitude.toFixed(4);
+                const longitude = position.coords.longitude.toFixed(4);
+                saveDeliveryLocation("Near me (" + latitude + ", " + longitude + ")");
+            }, error => {
+                button.disabled = false;
+                const messages = {
+                    1: "Location permission was denied. You can enter an area or choose a suggestion instead.",
+                    2: "Your location could not be determined. Try again or choose a suggested area.",
+                    3: "Finding your location timed out. Try again or choose a suggested area."
+                };
+                locationStatus.textContent = messages[error.code] || "Could not get your location. Please choose or enter an area.";
+                locationStatus.classList.add("error");
+            }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
+        });
+
         // HERO: floating embers
         for (let i = 0; i < 18; i++) {
             const e = document.createElement("i");
@@ -583,10 +788,21 @@
         // CATEGORY SECTION: build category circles (click = search that cuisine)
         const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
         const cats = [
-            ["Biryani", "photo-1589302168068-964664d93dc0"], ["Pizza", "photo-1579751626657-72bc17010498"],
-            ["Burgers", "photo-1568901346375-23c9450c58cd"], ["North Indian", "photo-1565557623262-b51c2513a641"],
-            ["South Indian", "photo-1630384060421-cb20d0e0649d"], ["Chinese", "photo-1563245372-f21724e3856d"],
-            ["Snacks", "photo-1601050690597-df0568f70950"], ["Desserts", "photo-1551024506-0bccd828d307"]
+            ["Biryani", "photo-1589302168068-964664d93dc0"],
+            ["Pizza", "photo-1579751626657-72bc17010498"],
+            ["Burgers", "photo-1550547660-d9450f859349"],
+            ["North Indian", "photo-1565557623262-b51c2513a641"],
+            ["South Indian", "photo-1630384060421-cb20d0e0649d"],
+            ["Chinese", "photo-1563245372-f21724e3856d"],
+            ["Snacks", "photo-1601050690597-df0568f70950"],
+            ["Desserts", "photo-1551024506-0bccd828d307"],
+            ["Momos", "photo-1625220194771-7ebdea0b70b9"],
+            ["Wraps", "photo-1626700051175-6818013e1d4f"],
+            ["Pasta", "photo-1473093295043-cdd812d0e601"],
+            ["Healthy", "photo-1512621776951-a57141f2eefd"],
+            ["Thali", "photo-1546833999-b9f581a1996d"],
+            ["Ice Cream", "photo-1563805042-7684c019e1cb"],
+            ["Coffee", "photo-1509042239860-f550ce710b93"]
         ];
         $("categoryRow").innerHTML = cats.map(c => `
             <button class="category-card" type="button" data-q="${c[0]}">

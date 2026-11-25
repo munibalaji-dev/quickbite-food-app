@@ -43,7 +43,6 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("loggedUser", userByEmail);
 
                 resp.sendRedirect(req.getContextPath() + "/restaurant");
-//                resp.sendRedirect("restaurant");
             }
             else{
                 PrintWriter writer = resp.getWriter();
@@ -51,7 +50,8 @@ public class LoginServlet extends HttpServlet {
             }
         }
         else{
-            resp.sendRedirect("login.jsp?error=invalid");
+            PrintWriter writer = resp.getWriter();
+            writer.println("User Not found with email!");
         }
 
     }

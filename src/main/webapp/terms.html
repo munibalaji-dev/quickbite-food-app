@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf7">
+    <meta name="description" content="Read the terms for using QuickBite.">
+    <title>Terms of Use | QuickBite</title>
+    <style>
+        :root {
+            --orange: #ff5200;
+            --orange-soft: #fff1e9;
+            --ink: #211b24;
+            --muted: #77727d;
+            --line: #eee8e4;
+            --paper: #fff;
+            --wash: #fffaf7;
+            --green: #23845b;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body { margin: 0; color: var(--ink); background: var(--wash); font-family: "DM Sans", "Segoe UI", Arial, sans-serif; }
+        a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 3px solid #ffad76; outline-offset: 3px; }
+        .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+        .header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(238,232,228,.9); background: rgba(255,255,255,.94); backdrop-filter: blur(16px); }
+        .nav { width: min(1280px, calc(100% - 56px)); min-height: 76px; margin: auto; display: flex; align-items: center; gap: 34px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 800; letter-spacing: -1px; white-space: nowrap; }
+        .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: white; background: linear-gradient(140deg, #ff7b32, #ee3900); box-shadow: 0 7px 15px #ff520033; font-size: 19px; }
+        .brand-word span { color: var(--orange); }
+        .nav-links { display: flex; align-items: center; gap: 27px; margin-left: auto; color: #55505a; font-size: 13px; font-weight: 700; }
+        .nav-links a:hover, .nav-links .current { color: var(--orange); }
+        .nav-cta { padding: 11px 17px; border-radius: 12px; color: white; background: var(--ink); font-size: 12px; font-weight: 700; transition: .2s; }
+        .nav-cta:hover { background: var(--orange); transform: translateY(-2px); }
+
+        .hero { position: relative; overflow: hidden; padding: 53px 0 56px; color: white; background: #21171c; }
+        .hero::before, .hero::after { position: absolute; content: ""; pointer-events: none; border: 1px solid #ffffff15; border-radius: 50%; }
+        .hero::before { width: 410px; height: 410px; right: 6%; top: -280px; box-shadow: 0 0 0 32px #ffffff06, 0 0 0 70px #ffffff04; }
+        .hero::after { width: 210px; height: 210px; right: 19%; bottom: -180px; }
+        .hero-in { position: relative; z-index: 1; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #ffffff30; border-radius: 30px; color: #ffe3d4; background: #ffffff0d; font-size: 11px; font-weight: 700; letter-spacing: .5px; }
+        .eyebrow span { color: #ffad76; font-size: 14px; }
+        h1, h2, h3, p { margin-top: 0; }
+        .hero h1 { margin: 17px 0 10px; font-size: clamp(38px, 5vw, 55px); line-height: 1.05; letter-spacing: -2px; }
+        .hero h1 span { color: #ff9865; }
+        .hero p { max-width: 640px; margin-bottom: 19px; color: #d7cbd0; font-size: 14px; line-height: 1.7; }
+        .updated { display: inline-flex; align-items: center; gap: 8px; color: #cec3ca; font-size: 11px; }
+        .updated::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #65d69b; }
+
+        .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: -22px auto 34px; position: relative; z-index: 2; }
+        .summary-card { display: flex; align-items: center; gap: 12px; min-height: 78px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: 0 10px 24px #291b1209; }
+        .summary-icon { width: 39px; height: 39px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 12px; color: var(--orange); background: var(--orange-soft); font-size: 18px; }
+        .summary-card strong { display: block; font-size: 12px; }
+        .summary-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+
+        .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 26px; padding-bottom: 70px; }
+        .toc { position: sticky; top: 96px; padding: 13px 10px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+        .toc-title { padding: 3px 10px 9px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+        .toc a { display: block; padding: 9px 10px; border-radius: 9px; color: #5e5962; font-size: 11px; font-weight: 600; line-height: 1.4; }
+        .toc a:hover { color: var(--orange); background: #fff8f4; }
+        .policy { min-width: 0; padding: 28px 32px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+        .notice { margin-bottom: 25px; padding: 15px 17px; border: 1px solid #ffdfcb; border-radius: 12px; color: #654538; background: #fff8f3; font-size: 12px; line-height: 1.7; }
+        .notice strong { color: #9c3d12; }
+        .policy section { padding: 24px 0; border-top: 1px solid #f1ece8; scroll-margin-top: 100px; }
+        .policy section:first-of-type { padding-top: 0; border-top: 0; }
+        .policy h2 { margin-bottom: 10px; font-size: 19px; letter-spacing: -.4px; }
+        .policy h3 { margin: 17px 0 6px; font-size: 13px; }
+        .policy p, .policy li { color: #625c66; font-size: 12px; line-height: 1.8; }
+        .policy p { margin-bottom: 10px; }
+        .policy ul { margin: 8px 0 0; padding-left: 19px; }
+        .policy li { padding-left: 3px; margin: 5px 0; }
+        .policy strong { color: #3a333d; }
+        .policy a { color: var(--orange); font-weight: 700; }
+        .callout { margin-top: 12px; padding: 13px 15px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; color: #476253; background: #f2faf5; font-size: 11px; line-height: 1.7; }
+        .footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); background: white; font-size: 11px; }
+        .footer-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .footer a { color: var(--ink); font-weight: 700; }
+
+        @media (max-width: 760px) {
+            .nav { width: calc(100% - 36px); gap: 18px; }
+            .nav-links { gap: 16px; }
+            .nav-links a:first-child { display: none; }
+            .summary { grid-template-columns: 1fr; margin-top: -16px; gap: 8px; }
+            .summary-card { min-height: 65px; }
+            .layout { grid-template-columns: 1fr; gap: 14px; }
+            .toc { position: static; display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 8px; }
+            .toc-title { display: none; }
+            .toc a { flex: 0 0 auto; }
+        }
+        @media (max-width: 540px) {
+            .wrap { width: calc(100% - 32px); }
+            .nav { min-height: 66px; width: calc(100% - 28px); }
+            .brand { font-size: 21px; }
+            .brand-mark { width: 34px; height: 34px; }
+            .nav-links { gap: 12px; font-size: 11px; }
+            .nav-links a:nth-child(2) { display: none; }
+            .nav-cta { padding: 10px 11px; font-size: 11px; }
+            .hero { padding: 42px 0 47px; }
+            .hero h1 { font-size: 41px; letter-spacing: -1.4px; }
+            .hero p { font-size: 13px; }
+            .policy { padding: 21px 18px; }
+            .policy h2 { font-size: 17px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="restaurant" aria-label="QuickBite home">
+                <span class="brand-mark" aria-hidden="true">⌁</span>
+                <span class="brand-word">Quick<span>Bite</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="restaurant">Home</a>
+                <a href="offers.html">Offers</a>
+                <a href="help.html">Help</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="current" href="terms.html" aria-current="page">Terms</a>
+            </div>
+            <a class="nav-cta" href="restaurant">Order food <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-in">
+                <div class="eyebrow"><span aria-hidden="true">◇</span> QUICKBITE TERMS</div>
+                <h1>Good food starts with <span>good terms.</span></h1>
+                <p>These terms explain the basic rules for using QuickBite’s account, restaurant browsing, and cart features.</p>
+                <div class="updated">Last updated: November 25, 2026</div>
+            </div>
+        </section>
+
+        <div class="wrap">
+            <section class="summary" aria-label="Terms at a glance">
+                <div class="summary-card"><span class="summary-icon" aria-hidden="true">🧪</span><span><strong>Project application</strong><small>Current features are provided as a demo</small></span></div>
+                <div class="summary-card"><span class="summary-icon" aria-hidden="true">🛍️</span><span><strong>Browse and build a cart</strong><small>Restaurant and cart details may change</small></span></div>
+                <div class="summary-card"><span class="summary-icon" aria-hidden="true">💳</span><span><strong>No live payment flow</strong><small>Do not submit real payment information</small></span></div>
+            </section>
+
+            <div class="layout">
+                <nav class="toc" aria-label="Terms sections">
+                    <div class="toc-title">On this page</div>
+                    <a href="#agreement">Using QuickBite</a>
+                    <a href="#accounts">Accounts</a>
+                    <a href="#restaurants">Restaurants &amp; menus</a>
+                    <a href="#cart">Cart, orders &amp; payment</a>
+                    <a href="#offers">Offers</a>
+                    <a href="#location">Delivery location</a>
+                    <a href="#conduct">Your use of the app</a>
+                    <a href="#availability">Availability &amp; changes</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+
+                <article class="policy">
+                    <div class="notice"><strong>Project notice:</strong> QuickBite is currently a project application. It does not have a complete live order-submission or payment flow. Do not rely on displayed prices, offers, or delivery information to place a real order or enter payment credentials.</div>
+
+                    <section id="agreement">
+                        <h2>Using QuickBite</h2>
+                        <p>By accessing or using QuickBite, you agree to these terms. If you do not agree, do not use the application. You must be able to legally agree to these terms where you live; a parent or guardian should supervise anyone who is not old enough to do so.</p>
+                        <p>These terms describe the current project interface. They should be replaced or updated by the service operator before QuickBite is offered as a real food-ordering service.</p>
+                    </section>
+
+                    <section id="accounts">
+                        <h2>Accounts</h2>
+                        <p>Some features require an account. When registering, provide accurate information and keep your sign-in details private. You are responsible for activity performed through your account, except where applicable law says otherwise.</p>
+                        <p>Contact the service operator if you believe someone has accessed your account without permission. The current project does not provide a verified customer-support contact or a self-service account deletion feature.</p>
+                    </section>
+
+                    <section id="restaurants">
+                        <h2>Restaurants, menus, and displayed information</h2>
+                        <p>Restaurant names, menu items, images, prices, ratings, delivery estimates, and availability are supplied for the application experience. They may be sample, incomplete, or out of date and are not guaranteed to be accurate or available.</p>
+                        <p>In a live service, restaurants would be responsible for their menus, preparation, ingredients, allergen information, and availability. The current project does not verify those details. If you have an allergy or dietary restriction, do not rely on this demo’s menu information.</p>
+                    </section>
+
+                    <section id="cart">
+                        <h2>Cart, orders, and payment</h2>
+                        <p>The cart lets you add and adjust menu items for the demo experience. The current project does not provide a complete order-submission service or a connected payment processor. A cart or checkout screen should not be treated as confirmation that a restaurant received an order.</p>
+                        <p>Do not enter payment-card details or other financial credentials in the application. A real service must show the final order total, delivery charges, taxes, payment provider, and confirmation before taking payment.</p>
+                    </section>
+
+                    <section id="offers">
+                        <h2>Offers and promotions</h2>
+                        <p>Offer labels and coupon codes shown in this project are display examples and may not be applied to a cart. In particular, the current cart does not validate coupon codes or calculate a coupon discount. No promotion is guaranteed unless a future live service clearly confirms its eligibility and final price.</p>
+                    </section>
+
+                    <section id="location">
+                        <h2>Delivery location</h2>
+                        <p>The location picker lets you choose or enter a location and can request your browser’s current location if you choose that option. In the current project, the selected value is saved in browser storage and shown in the page header; it is not used to verify delivery coverage or calculate which restaurants can deliver.</p>
+                        <p>You can decline the browser location request and enter a location manually. See the <a href="privacy.html">Privacy Notice</a> for details about location storage.</p>
+                    </section>
+
+                    <section id="conduct">
+                        <h2>Acceptable use</h2>
+                        <p>Use QuickBite lawfully and do not disrupt or attempt to compromise the application, interfere with another person’s access, submit malicious content, or misuse accounts and forms. The operator may restrict access to protect the service or its users, subject to applicable law.</p>
+                    </section>
+
+                    <section id="availability">
+                        <h2>Availability, disclaimers, and changes</h2>
+                        <p>The project is provided for demonstration and development purposes. It may change, be unavailable, or contain errors. To the extent permitted by law, the project is provided without a promise that it will be uninterrupted, error-free, or suitable for a particular purpose.</p>
+                        <p>Nothing in these terms limits rights or remedies that cannot legally be excluded. The operator should provide the applicable business identity, jurisdiction, liability terms, and dispute process before launching a customer-facing service.</p>
+                        <div class="callout">If QuickBite becomes a live service, these terms should be reviewed and completed by its operator for the actual ordering, payment, delivery, and customer-support processes.</div>
+                    </section>
+
+                    <section id="contact">
+                        <h2>Contact and updates</h2>
+                        <p>The project does not currently list a verified legal or customer-support contact. Before public launch, the operator should add a monitored contact address and explain how users can raise questions about these terms.</p>
+                        <p>We may update these terms as the project changes. The “Last updated” date above indicates when this page was last revised.</p>
+                        <p>For general product guidance, visit <a href="help.html">QuickBite Help &amp; Support</a>.</p>
+                    </section>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-in">
+            <span>© QuickBite. Good food, right on time.</span>
+            <span><a href="restaurant">Home</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a></span>
+        </div>
+    </footer>
+</body>
+</html>

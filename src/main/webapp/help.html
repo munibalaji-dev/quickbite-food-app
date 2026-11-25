@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf7">
+    <title>Help &amp; Support | QuickBite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ff5200;
+            --orange-soft: #fff1e9;
+            --ink: #211b24;
+            --muted: #77727d;
+            --line: #eee8e4;
+            --paper: #fff;
+            --wash: #fffaf7;
+            --green: #23845b;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; color: var(--ink); background: var(--wash); font-family: "DM Sans", sans-serif; }
+        a { color: inherit; text-decoration: none; }
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+        :focus-visible { outline: 3px solid #ffad76; outline-offset: 3px; }
+        .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+        .header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(238,232,228,.9); background: rgba(255,255,255,.92); backdrop-filter: blur(16px); }
+        .nav { width: min(1280px, calc(100% - 56px)); min-height: 76px; margin: auto; display: flex; align-items: center; gap: 34px; }
+        .brand { display: flex; align-items: center; gap: 10px; font: 800 25px "Bricolage Grotesque", sans-serif; letter-spacing: -1px; white-space: nowrap; }
+        .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: white; background: linear-gradient(140deg, #ff7b32, #ee3900); box-shadow: 0 7px 15px #ff520033; font-size: 19px; }
+        .brand span { color: var(--orange); }
+        .nav-links { display: flex; align-items: center; gap: 28px; margin-left: auto; color: #55505a; font-size: 14px; font-weight: 700; }
+        .nav-links a:hover, .nav-links .current { color: var(--orange); }
+        .nav-cta { padding: 11px 18px; border-radius: 12px; color: white; background: var(--ink); font-size: 13px; font-weight: 700; transition: .2s; }
+        .nav-cta:hover { background: var(--orange); transform: translateY(-2px); }
+
+        .hero { position: relative; overflow: hidden; padding: 64px 0 72px; color: white; background: #21171c; }
+        .hero::before, .hero::after { position: absolute; content: ""; pointer-events: none; border-radius: 50%; }
+        .hero::before { width: 490px; height: 490px; right: 2%; top: -270px; background: radial-gradient(circle, #ff812e70, transparent 70%); }
+        .hero::after { width: 360px; height: 360px; right: 16%; bottom: -285px; border: 1px solid #ffffff18; box-shadow: 0 0 0 38px #ffffff08, 0 0 0 78px #ffffff05; }
+        .hero-content { position: relative; z-index: 1; text-align: center; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid #ffffff30; border-radius: 30px; color: #ffe3d4; background: #ffffff0d; font-size: 12px; font-weight: 700; letter-spacing: .4px; }
+        .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #65d69b; box-shadow: 0 0 0 4px #65d69b25; }
+        h1, h2, h3, p { margin-top: 0; }
+        .hero h1 { margin: 20px 0 12px; font: 800 clamp(38px, 5vw, 58px)/1.05 "Bricolage Grotesque", sans-serif; letter-spacing: -2px; }
+        .hero h1 span { color: #ff9865; }
+        .hero p { margin-bottom: 27px; color: #d7cbd0; font-size: 15px; }
+        .search { display: flex; align-items: center; width: min(570px, 100%); height: 58px; margin: auto; padding: 0 8px 0 18px; border: 1px solid #ffffff24; border-radius: 15px; background: white; box-shadow: 0 18px 45px #09060955; }
+        .search-icon { flex: 0 0 auto; color: var(--orange); font-size: 20px; }
+        .search input { width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 12px; color: var(--ink); background: transparent; font-size: 14px; }
+        .search input::placeholder { color: #96909a; }
+        .search button { flex: 0 0 auto; border: 0; border-radius: 10px; padding: 11px 17px; color: white; background: var(--orange); font-size: 13px; font-weight: 700; }
+
+        .help-content { padding: 38px 0 76px; }
+        .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .quick-card { display: flex; align-items: center; gap: 13px; min-height: 88px; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); transition: .2s; }
+        .quick-card:hover { border-color: #ffc5a6; box-shadow: 0 10px 24px #4a2d1710; transform: translateY(-3px); }
+        .quick-icon { width: 44px; height: 44px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 14px; background: var(--orange-soft); font-size: 20px; }
+        .quick-card strong { display: block; font-size: 13px; }
+        .quick-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+
+        .section-head { margin: 48px 0 20px; }
+        .section-head h2 { margin-bottom: 6px; font: 700 27px "Bricolage Grotesque", sans-serif; letter-spacing: -.6px; }
+        .section-head p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+        .faq-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 28px; }
+        .topics { position: sticky; top: 96px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+        .topic { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px; border: 0; border-radius: 10px; color: #5e5962; background: transparent; text-align: left; font-size: 13px; font-weight: 700; transition: .18s; }
+        .topic:hover { color: var(--orange); background: #fff8f4; }
+        .topic.active { color: var(--orange); background: var(--orange-soft); }
+        .topic span { width: 21px; text-align: center; font-size: 16px; }
+        .faq-list { display: grid; gap: 10px; }
+        .faq { border: 1px solid var(--line); border-radius: 14px; background: white; overflow: hidden; transition: .2s; }
+        .faq[hidden] { display: none; }
+        .faq summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 62px; padding: 17px 20px; list-style: none; cursor: pointer; font-size: 14px; font-weight: 700; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; color: var(--orange); font-size: 22px; font-weight: 400; transition: transform .2s; }
+        .faq[open] { border-color: #ffd1b9; box-shadow: 0 8px 22px #4a2d1709; }
+        .faq[open] summary::after { content: "−"; }
+        .faq-answer { max-width: 690px; padding: 0 20px 19px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+        .faq-answer a { color: var(--orange); font-weight: 700; }
+        .no-results { display: none; padding: 28px; border: 1px dashed #ddd3cd; border-radius: 14px; color: var(--muted); background: white; text-align: center; font-size: 14px; }
+
+        .contact { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-top: 42px; padding: 27px 30px; border-radius: 20px; color: white; background: linear-gradient(115deg, #211b24, #382d3a); }
+        .contact h2 { margin-bottom: 6px; font: 700 22px "Bricolage Grotesque", sans-serif; }
+        .contact p { margin: 0; color: #c9c1cb; font-size: 13px; line-height: 1.6; }
+        .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .contact-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 0 16px; border: 1px solid #ffffff35; border-radius: 11px; color: white; font-size: 12px; font-weight: 700; }
+        .contact-actions a:first-child { border-color: var(--orange); background: var(--orange); }
+        .contact-actions a:hover { filter: brightness(1.1); }
+        .footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); background: white; font-size: 12px; }
+        .footer-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .footer a { color: var(--ink); font-weight: 700; }
+
+        @media (max-width: 800px) {
+            .nav { width: calc(100% - 36px); gap: 18px; }
+            .nav-links { gap: 17px; }
+            .nav-links a:first-child { display: none; }
+            .quick-grid { grid-template-columns: repeat(2, 1fr); }
+            .faq-layout { grid-template-columns: 1fr; gap: 14px; }
+            .topics { position: static; display: flex; gap: 5px; overflow-x: auto; }
+            .topic { width: auto; flex: 0 0 auto; }
+        }
+        @media (max-width: 540px) {
+            .wrap { width: calc(100% - 32px); }
+            .nav { min-height: 66px; width: calc(100% - 28px); }
+            .brand { font-size: 22px; }
+            .brand-mark { width: 34px; height: 34px; }
+            .nav-links { gap: 13px; font-size: 12px; }
+            .nav-links a:nth-child(2) { display: none; }
+            .nav-cta { padding: 10px 12px; font-size: 12px; }
+            .hero { padding: 53px 0 58px; }
+            .hero h1 { letter-spacing: -1.3px; }
+            .hero p { max-width: 310px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+            .search { height: 54px; }
+            .search button { padding: 10px 12px; font-size: 12px; }
+            .help-content { padding-top: 24px; }
+            .quick-grid { gap: 9px; }
+            .quick-card { min-height: 82px; gap: 9px; padding: 12px 10px; }
+            .quick-icon { width: 37px; height: 37px; font-size: 17px; }
+            .quick-card strong { font-size: 12px; }
+            .quick-card small { font-size: 10px; }
+            .section-head { margin-top: 36px; }
+            .section-head h2 { font-size: 24px; }
+            .faq summary { padding: 15px; font-size: 13px; }
+            .faq-answer { padding: 0 15px 16px; }
+            .contact { grid-template-columns: 1fr; padding: 22px; }
+            .contact-actions a { flex: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="restaurant" aria-label="QuickBite home">
+                <span class="brand-mark" aria-hidden="true">⌁</span>
+                <span>Quick<span>Bite</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="restaurant">Home</a>
+                <a href="cart.jsp">Cart</a>
+                <a class="current" href="help.html" aria-current="page">Help</a>
+            </div>
+            <a class="nav-cta" href="restaurant">Order food <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="wrap hero-content">
+                <div class="eyebrow"><i aria-hidden="true"></i> QUICKBITE SUPPORT</div>
+                <h1>How can we <span>help?</span></h1>
+                <p>Find quick answers about your order, payments, and everything in between.</p>
+                <form class="search" role="search" id="faqSearch">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="searchInput" type="search" placeholder="Search for an answer..." aria-label="Search help topics">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="wrap help-content" aria-label="Help topics and frequently asked questions">
+            <div class="quick-grid">
+                <a class="quick-card" href="#faqs" data-topic-link="orders"><span class="quick-icon" aria-hidden="true">🛵</span><span><strong>My orders</strong><small>Track, change or cancel</small></span></a>
+                <a class="quick-card" href="#faqs" data-topic-link="payments"><span class="quick-icon" aria-hidden="true">💳</span><span><strong>Payments</strong><small>Charges, refunds and offers</small></span></a>
+                <a class="quick-card" href="#faqs" data-topic-link="delivery"><span class="quick-icon" aria-hidden="true">📍</span><span><strong>Delivery</strong><small>Address and delivery help</small></span></a>
+                <a class="quick-card" href="#faqs" data-topic-link="account"><span class="quick-icon" aria-hidden="true">👤</span><span><strong>My account</strong><small>Profile and sign-in help</small></span></a>
+            </div>
+
+            <div class="section-head" id="faqs">
+                <h2>Frequently asked questions</h2>
+                <p>Answers to the things customers ask us most.</p>
+            </div>
+            <div class="faq-layout">
+                <div class="topics" role="group" aria-label="Filter questions by topic">
+                    <button class="topic active" type="button" data-topic="all"><span aria-hidden="true">✦</span> All questions</button>
+                    <button class="topic" type="button" data-topic="orders"><span aria-hidden="true">🛵</span> Orders</button>
+                    <button class="topic" type="button" data-topic="payments"><span aria-hidden="true">💳</span> Payments</button>
+                    <button class="topic" type="button" data-topic="delivery"><span aria-hidden="true">📍</span> Delivery</button>
+                    <button class="topic" type="button" data-topic="account"><span aria-hidden="true">👤</span> Account</button>
+                </div>
+                <div class="faq-list" id="faqList">
+                    <details class="faq" data-topic="orders">
+                        <summary>How can I track my order?</summary>
+                        <div class="faq-answer">Once your order is placed, check your order status from your account or contact the restaurant for the latest update. You can also review your cart and restaurant details from the <a href="cart.jsp">cart</a>.</div>
+                    </details>
+                    <details class="faq" data-topic="orders">
+                        <summary>Can I cancel or change an order?</summary>
+                        <div class="faq-answer">Restaurants begin preparing orders soon after they are placed, so changes may not be possible. Contact the restaurant as soon as possible to ask whether they can help.</div>
+                    </details>
+                    <details class="faq" data-topic="orders">
+                        <summary>What should I do if an item is missing or incorrect?</summary>
+                        <div class="faq-answer">Please note the items affected and contact the restaurant that prepared your order. Keeping your order details handy will help them resolve the issue faster.</div>
+                    </details>
+                    <details class="faq" data-topic="payments">
+                        <summary>What payment methods can I use?</summary>
+                        <div class="faq-answer">Available payment methods are shown during checkout. Choose from the options displayed for your order before you confirm it.</div>
+                    </details>
+                    <details class="faq" data-topic="payments">
+                        <summary>When will I receive a refund?</summary>
+                        <div class="faq-answer">If a refund has been approved, the time it takes to appear depends on your payment provider. Check with your bank or payment provider if it has not appeared after their usual processing time.</div>
+                    </details>
+                    <details class="faq" data-topic="delivery">
+                        <summary>Can I update my delivery address?</summary>
+                        <div class="faq-answer">Double-check your delivery address before placing an order. Once the restaurant has accepted it, the delivery address may not be changeable.</div>
+                    </details>
+                    <details class="faq" data-topic="delivery">
+                        <summary>What if my delivery is taking longer than expected?</summary>
+                        <div class="faq-answer">Preparation and delivery times can vary during busy periods. Check your order details for the latest estimate and contact the restaurant if you need an update.</div>
+                    </details>
+                    <details class="faq" data-topic="account">
+                        <summary>How do I update my account details?</summary>
+                        <div class="faq-answer">Sign in and open your <a href="profile.jsp">profile</a> to review your account details.</div>
+                    </details>
+                    <details class="faq" data-topic="account">
+                        <summary>I can't sign in. What can I do?</summary>
+                        <div class="faq-answer">Check that you entered the email address and password associated with your account. If you still need help, try the password recovery link on the <a href="login.html">sign-in page</a>.</div>
+                    </details>
+                    <div class="no-results" id="noResults">No matching answers found. Try another search or choose a different topic.</div>
+                </div>
+            </div>
+
+            <section class="contact" aria-label="More help">
+                <div>
+                    <h2>Still need a hand?</h2>
+                    <p>We're here to help you get back to the good part: your food.</p>
+                </div>
+                <div class="contact-actions">
+                    <a href="profile.jsp">Go to my account <span aria-hidden="true">&nbsp;→</span></a>
+                    <a href="restaurant">Browse restaurants</a>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-in">
+            <span>© QuickBite. Good food, right on time.</span>
+            <span><a href="restaurant">Home</a> &nbsp;·&nbsp; <a href="help.html">Help &amp; support</a></span>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            var searchForm = document.getElementById("faqSearch");
+            var searchInput = document.getElementById("searchInput");
+            var questions = Array.prototype.slice.call(document.querySelectorAll(".faq"));
+            var topicButtons = Array.prototype.slice.call(document.querySelectorAll(".topic"));
+            var quickLinks = Array.prototype.slice.call(document.querySelectorAll("[data-topic-link]"));
+            var noResults = document.getElementById("noResults");
+            var activeTopic = "all";
+
+            function updateQuestions() {
+                var term = searchInput.value.trim().toLowerCase();
+                var visibleCount = 0;
+                questions.forEach(function (question) {
+                    var topicMatches = activeTopic === "all" || question.dataset.topic === activeTopic;
+                    var textMatches = !term || question.textContent.toLowerCase().indexOf(term) !== -1;
+                    question.hidden = !(topicMatches && textMatches);
+                    if (!question.hidden) visibleCount++;
+                });
+                noResults.style.display = visibleCount ? "none" : "block";
+            }
+
+            topicButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    activeTopic = button.dataset.topic;
+                    topicButtons.forEach(function (item) { item.classList.toggle("active", item === button); });
+                    updateQuestions();
+                });
+            });
+            quickLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    var topic = link.dataset.topicLink;
+                    var button = topicButtons.find(function (item) { return item.dataset.topic === topic; });
+                    if (button) button.click();
+                });
+            });
+            searchInput.addEventListener("input", updateQuestions);
+            searchForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                updateQuestions();
+                document.getElementById("faqs").scrollIntoView({ behavior: "smooth" });
+            });
+        }());
+    </script>
+</body>
+</html>
