@@ -35,6 +35,13 @@ public class User {
         this.role = role;
     }
 
+    public User(String name, String email, String password, String address) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.address = address;
+    }
+
     public User(int id, String name, String email, String password, String address, Role role, Timestamp createdAt, Timestamp lastLoginDate) {
         this.id = id;
         this.name = name;

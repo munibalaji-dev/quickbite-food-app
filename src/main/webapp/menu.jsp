@@ -1,17 +1,12 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8" isELIgnored="true"%>
 
 <%@ page import="java.util.List" %>
 <%@ page import="com.baluuu.quickbite.models.Menu" %>
 <%@ page import="com.baluuu.quickbite.models.User" %>
-<%@ page import="com.baluuu.quickbite.models.Cart" %>
-<%@ page import="com.baluuu.quickbite.models.CartItem" %>
 
 <%
     User loggedUser = (User) session.getAttribute("loggedUser");
-
-    Cart cart = (Cart) session.getAttribute("cart");
 %>
 
 <!DOCTYPE html>
@@ -64,12 +59,12 @@
         .brand:hover .logo { transform: rotate(-12deg) scale(1.08); }
         .brand-name { font-size: 27px; font-weight: 800; letter-spacing: -1.3px; }
         .brand-name span { color: var(--pri); }
-        .location-box { display: flex; align-items: center; gap: 10px; flex: 1; margin-left: 18px; min-width: 0; }
-        .location-icon { color: var(--pri); font-size: 23px; }
-        .location-details { display: flex; flex-direction: column; gap: 3px; }
-        .location-details strong { font-size: 13px; border-bottom: 2px solid var(--pri); width: fit-content; }
-        .location-details span { font-size: 12px; color: var(--mut); }
-        .nav-menu { display: flex; align-items: center; gap: 24px; }
+        .food-ticker { flex: 1; min-width: 90px; max-width: 290px; margin-left: 12px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .food-ticker-track { display: flex; width: max-content; gap: 8px; animation: foodTicker 28s linear infinite; will-change: transform; }
+        .food-ticker:hover .food-ticker-track { animation-play-state: paused; }
+        .food-ticker img { width: 48px; height: 44px; flex: 0 0 auto; border: 1px solid rgba(255,82,0,.15); border-radius: 11px; object-fit: cover; box-shadow: 0 4px 12px rgba(23,18,31,.12); }
+        @keyframes foodTicker { to { transform: translateX(-50%); } }
+        .nav-menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
         .nav-item { position: relative; font-size: 14px; font-weight: 700; color: #41434a; white-space: nowrap; transition: .25s; }
         .nav-item::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--pri); transition: .3s; }
         .nav-item:hover { color: var(--pri); }
@@ -147,60 +142,6 @@
         .add-btn { display: block; width: 100%; height: 40px; border: 1px solid var(--green); border-radius: 10px; background: #fff; color: var(--green); font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,.18); transition: .2s; }
         .add-btn:hover { background: var(--green); color: #fff; }
 
-        /* QUANTITY CONTROLS */
-        .quantity-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            height: 40px;
-            background: white;
-            border: 1px solid var(--green);
-            border-radius: 10px;
-            color: var(--green);
-            box-shadow: 0 5px 15px rgba(0,0,0,.18);
-            overflow: hidden;
-        }
-
-        .quantity-controls form {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            margin: 0;
-        }
-
-        .quantity-controls button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 100%;
-            padding: 0;
-            border: 0;
-            background: white;
-            color: var(--green);
-            font-size: 22px;
-            font-weight: bold;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        .quantity-controls button:hover {
-            background: var(--pri-l);
-        }
-
-        .quantity-value {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            min-width: 24px;
-            font-size: 15px;
-            font-weight: 800;
-            line-height: 1;
-        }
-
         /* EMPTY STATES */
         .empty-state { display: none; text-align: center; padding: 64px 20px; border: 1.5px dashed #e3dded; border-radius: 22px; background: #fffaf7; margin: 10px 0 30px; grid-column: 1 / -1; }
         .empty-state .ei { font-size: 52px; margin-bottom: 12px; }
@@ -225,8 +166,8 @@
         @media (max-width: 760px) {
             .container, .banner-in { padding: 0 17px; }
             .navbar { flex-wrap: wrap; padding: 12px 17px; gap: 12px; }
-            .location-box { margin-left: auto; flex: initial; }
-            .nav-menu { width: 100%; justify-content: space-between; padding-top: 12px; border-top: 1px solid #eee; overflow-x: auto; }
+            .food-ticker { max-width: none; margin-left: 0; }
+            .nav-menu { width: 100%; margin-left: 0; justify-content: space-between; padding-top: 12px; border-top: 1px solid #eee; overflow-x: auto; }
             .banner { padding: 48px 0 56px; }
             .toolbar { top: 0; position: relative; }
             .toolbar-in { padding: 12px 17px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -240,8 +181,6 @@
             .card-pic { min-height: 128px; }
             .add-box { width: 96px; height: 36px; }
             .add-btn { height: 36px; }
-            .quantity-controls { height: 36px; }
-            .quantity-controls button { width: 28px; }
             .card-info h3 { font-size: 17px; }
         }
 
@@ -276,23 +215,41 @@
                 <div class="brand-name">Quick<span>Bite</span></div>
             </a>
 
-            <div class="location-box">
-                <div class="location-icon">&#8982;</div>
-                <div class="location-details">
-                    <strong>Delivering to</strong>
-                    <span>Bengaluru, Karnataka</span>
+            <div class="food-ticker" aria-hidden="true">
+                <div class="food-ticker-track">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
                 </div>
             </div>
 
             <div class="nav-menu">
                 <a href="restaurant" class="nav-item">Home</a>
-                <a href="offers.html" class="nav-item">Offers</a>
+                <a href="offers.jsp" class="nav-item">Offers</a>
                 <a href="help.html" class="nav-item">Help</a>
                 <a href="cart.jsp" class="nav-item">Cart</a>
 
                 <% if(loggedUser == null) { %>
                     <a href="login.html" class="signin-button">Sign In</a>
                 <% } else { %>
+                    <% if (loggedUser.getRole() == com.baluuu.quickbite.models.Role.ADMIN) { %>
+                        <a href="<%= request.getContextPath() %>/admin" class="nav-item">Admin dashboard</a>
+                    <% } %>
                     <a href="profile.jsp" class="nav-item">
                         Hi <%= loggedUser.getName() %>
                     </a>
@@ -354,220 +311,140 @@
         </div>
     </div>
 
-    <!-- MENU SECTION -->
-    <main class="container">
 
-        <div class="menu-head">
-            <h2>Recommended for you</h2>
-            <span class="menu-count">
-                <%
-                    List<Menu> allMenusById =
-                        (List<Menu>) request.getAttribute("allMenusById");
+<!-- MENU SECTION -->
+<main class="container">
 
-                    out.print(allMenusById != null ? allMenusById.size() : 0);
-                %>
-                Items
-            </span>
-        </div>
+    <div class="menu-head">
+        <h2>Recommended for you</h2>
 
-        <div class="menu-grid">
-
+        <span class="menu-count">
             <%
-                if (allMenusById != null && !allMenusById.isEmpty()) {
+                List<Menu> allMenusById =
+                    (List<Menu>) request.getAttribute("allMenusById");
 
-                    for(Menu menu : allMenusById){
-
-                        int menuId = menu.getId();
-                        int restaurantId = menu.getRestaurantId();
-                        String itemName = menu.getItemName();
-                        String description = menu.getDescription();
-                        double price = menu.getPrice();
-                        boolean isAvailable = menu.isAvailable();
-                        String imagePath = menu.getImagePath();
+                out.print(allMenusById != null ? allMenusById.size() : 0);
             %>
+            Items
+        </span>
+    </div>
 
-                <!-- SINGLE MENU CARD -->
-                <article class="menu-card"
-                         data-id="<%= menuId %>"
-                         data-restaurant-id="<%= restaurantId %>"
-                         data-order="0"
-                         data-name="<%= itemName %>"
-                         data-desc="<%= description %>"
-                         data-price="<%= price %>"
-                         data-available="<%= isAvailable %>">
+    <div class="menu-grid">
 
-                    <div class="card-info">
+        <%
+            if (allMenusById != null && !allMenusById.isEmpty()) {
 
-                        <h3><%= itemName %></h3>
+                for (Menu menu : allMenusById) {
 
-                        <div class="price-row">
-                            <span class="price">&#8377;<span class="price-val"><%= price %></span></span>
-                            <span class="rating-tag">&#9733; Fresh</span>
-                        </div>
+                    int menuId = menu.getId();
+                    int restaurantId = menu.getRestaurantId();
+                    String itemName = menu.getItemName();
+                    String description = menu.getDescription();
+                    double price = menu.getPrice();
+                    boolean isAvailable = menu.isAvailable();
+                    String imagePath = menu.getImagePath();
+        %>
 
-                        <p class="desc"><%= description %></p>
+            <article class="menu-card">
 
+                <div class="card-info">
+
+                    <h3><%= itemName %></h3>
+
+                    <div class="price-row">
+                        <span class="price">
+                            &#8377;<%= price %>
+                        </span>
+
+                        <span class="rating-tag">
+                            &#9733; Fresh
+                        </span>
                     </div>
 
-                    <div class="card-pic">
-                        &#127869;
+                    <p class="desc"><%= description %></p>
 
-                        <img src="<%= request.getContextPath() %>/<%= imagePath %>"
-                             alt="<%= itemName %>"
-                             loading="lazy"
-                             onerror="this.remove()">
-
-                        <% if (isAvailable) {
-
-                            CartItem cartItem = null;
-
-                            if (cart != null) {
-                                cartItem = cart.getItems().get(menuId);
-                            }
-
-                        %>
-
-                            <div class="add-box">
-
-                                <% if (cartItem == null) { %>
-
-                                    <!-- ADD TO CART BUTTON -->
-
-                                    <form class="cart-form"
-                                          action="cart"
-                                          method="post">
-
-                                        <input type="hidden"
-                                               name="menuId"
-                                               value="<%= menuId %>">
-
-                                        <input type="hidden"
-                                               name="restaurantId"
-                                               value="<%= restaurantId %>">
-
-                                        <input type="hidden"
-                                               name="quantity"
-                                               value="1">
-
-                                        <input type="hidden"
-                                               name="action"
-                                               value="add">
-
-                                        <button class="add-btn" type="submit">
-                                            ADD TO CART
-                                        </button>
-
-                                    </form>
-
-                                <% } else { %>
-
-                                    <!-- QUANTITY CONTROLS -->
-
-                                    <div class="quantity-controls">
-
-                                        <!-- MINUS -->
-
-                                        <form action="cart" method="post">
-
-                                            <input type="hidden"
-                                                   name="menuId"
-                                                   value="<%= menuId %>">
-
-                                            <input type="hidden"
-                                                   name="restaurantId"
-                                                   value="<%= restaurantId %>">
-
-                                            <input type="hidden"
-                                                   name="quantity"
-                                                   value="-1">
-
-                                            <input type="hidden"
-                                                   name="action"
-                                                   value="update">
-
-                                            <input type="hidden"
-                                                   name="returnTo"
-                                                   value="menu">
-
-                                            <button type="submit">
-                                                −
-                                            </button>
-
-                                        </form>
-
-                                        <!-- CURRENT QUANTITY -->
-
-                                        <span class="quantity-value">
-                                            <%= cartItem.getQuantity() %>
-                                        </span>
-
-                                        <!-- PLUS -->
-
-                                        <form action="cart" method="post">
-
-                                            <input type="hidden"
-                                                   name="menuId"
-                                                   value="<%= menuId %>">
-
-                                            <input type="hidden"
-                                                   name="restaurantId"
-                                                   value="<%= restaurantId %>">
-
-                                            <input type="hidden"
-                                                   name="quantity"
-                                                   value="1">
-
-                                            <input type="hidden"
-                                                   name="action"
-                                                   value="add">
-
-                                            <input type="hidden"
-                                                   name="returnTo"
-                                                   value="menu">
-
-                                            <button type="submit">
-                                                +
-                                            </button>
-
-                                        </form>
-
-                                    </div>
-
-                                <% } %>
-
-                            </div>
-
-                        <% } else { %>
-
-                            <div class="add-box off">
-                                <span>Sold Out</span>
-                            </div>
-
-                        <% } %>
-
-                    </div>
-
-                </article>
-
-            <%
-                    }
-
-                } else {
-            %>
-
-                <div class="empty-state" style="display:block;">
-                    <div class="ei">&#127869;</div>
-                    <h3>No menu items found</h3>
-                    <p>There are currently no dishes available for this restaurant.</p>
                 </div>
 
-            <%
+                <div class="card-pic">
+
+                    &#127869;
+
+                    <img src="<%= request.getContextPath() %>/<%= imagePath %>"
+                         alt="<%= itemName %>"
+                         loading="lazy"
+                         onerror="this.remove()">
+
+                    <% if (isAvailable) { %>
+
+                        <div class="add-box">
+
+                            <form class="cart-form"
+                                  action="<%= request.getContextPath() %>/cart"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="menuId"
+                                       value="<%= menuId %>">
+
+                                <input type="hidden"
+                                       name="restaurantId"
+                                       value="<%= restaurantId %>">
+
+                                <input type="hidden"
+                                       name="quantity"
+                                       value="1">
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="add">
+
+                                <button class="add-btn" type="submit">
+                                    ADD TO CART
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="add-box off">
+                            <span>Sold Out</span>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </article>
+
+        <%
                 }
-            %>
 
-        </div>
+            } else {
+        %>
 
-    </main>
+            <div class="empty-state" style="display:block;">
+
+                <div class="ei">&#127869;</div>
+
+                <h3>No menu items found</h3>
+
+                <p>
+                    There are currently no dishes available
+                    for this restaurant.
+                </p>
+
+            </div>
+
+        <%
+            }
+        %>
+
+    </div>
+
+</main>
+
 
     <!-- VIEW CART -->
     <a href="cart.jsp" class="cart-bar">

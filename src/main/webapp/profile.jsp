@@ -70,12 +70,12 @@
         .brand:hover .logo { transform: rotate(-12deg) scale(1.08); }
         .brand-name { font-size: 27px; font-weight: 800; letter-spacing: -1.3px; }
         .brand-name span { color: var(--pri); }
-        .location-box { display: flex; align-items: center; gap: 10px; flex: 1; margin-left: 18px; min-width: 0; }
-        .location-icon { color: var(--pri); font-size: 23px; }
-        .location-details { display: flex; flex-direction: column; gap: 3px; }
-        .location-details strong { font-size: 13px; border-bottom: 2px solid var(--pri); width: fit-content; }
-        .location-details span { font-size: 12px; color: var(--mut); }
-        .nav-menu { display: flex; align-items: center; gap: 24px; }
+        .food-ticker { flex: 1; min-width: 90px; max-width: 290px; margin-left: 12px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .food-ticker-track { display: flex; width: max-content; gap: 8px; animation: foodTicker 28s linear infinite; will-change: transform; }
+        .food-ticker:hover .food-ticker-track { animation-play-state: paused; }
+        .food-ticker img { width: 48px; height: 44px; flex: 0 0 auto; border: 1px solid rgba(255,82,0,.15); border-radius: 11px; object-fit: cover; box-shadow: 0 4px 12px rgba(23,18,31,.12); }
+        @keyframes foodTicker { to { transform: translateX(-50%); } }
+        .nav-menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
         .nav-item { position: relative; font-size: 14px; font-weight: 700; color: #41434a; white-space: nowrap; transition: .25s; }
         .nav-item::after { content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: var(--pri); transition: .3s; }
         .nav-item:hover, .nav-item.active { color: var(--pri); }
@@ -161,8 +161,8 @@
         }
         @media (max-width: 760px) {
             .navbar { flex-wrap: wrap; padding: 12px 17px; gap: 12px; }
-            .location-box { margin-left: auto; flex: initial; }
-            .nav-menu { width: 100%; justify-content: space-between; padding-top: 12px; border-top: 1px solid #eee; overflow-x: auto; }
+            .food-ticker { max-width: none; margin-left: 0; }
+            .nav-menu { width: 100%; margin-left: 0; justify-content: space-between; padding-top: 12px; border-top: 1px solid #eee; overflow-x: auto; }
             .guest { min-height: calc(100vh - 130px); }
             .guest-card { padding: 32px 22px 26px; }
             .cover { height: 190px; }
@@ -203,23 +203,41 @@
                 <div class="brand-name">Quick<span>Bite</span></div>
             </a>
 
-            <div class="location-box">
-                <div class="location-icon">&#8982;</div>
-                <div class="location-details">
-                    <strong>Delivering to</strong>
-                    <span>Bengaluru, Karnataka</span>
+            <div class="food-ticker" aria-hidden="true">
+                <div class="food-ticker-track">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
                 </div>
             </div>
 
             <div class="nav-menu">
                 <a href="<%= request.getContextPath() %>/restaurant" class="nav-item">Home</a>
-                <a href="offers.html" class="nav-item">Offers</a>
+                <a href="offers.jsp" class="nav-item">Offers</a>
                 <a href="help.html" class="nav-item">Help</a>
                 <a href="cart.html" class="nav-item">Cart<span class="cart-count" id="navCount">0</span></a>
 
                 <% if (loggedUser == null) { %>
                     <a href="login.html" class="signin-button">Sign In</a>
                 <% } else { %>
+                    <% if (loggedUser.getRole() == com.baluuu.quickbite.models.Role.ADMIN) { %>
+                        <a href="<%= request.getContextPath() %>/admin" class="nav-item">Admin dashboard</a>
+                    <% } %>
                     <a href="profile.jsp" class="nav-item active">Hi, <%= esc(loggedUser.getName()) %></a>
                     <a href="logout" class="signin-button">Logout</a>
                 <% } %>
@@ -329,6 +347,7 @@
         <!-- ACTION BUTTONS -->
         <div class="actions">
             <a href="<%= request.getContextPath() %>/restaurant" class="btn primary">Browse restaurants</a>
+            <a href="<%= request.getContextPath() %>/orders.jsp" class="btn ghost">Your orders</a>
             <a href="cart.html" class="btn ghost">My cart</a>
             <a href="logout" class="btn dark">Logout</a>
         </div>

@@ -68,4 +68,17 @@ public class Cart {
     public void deleteItem(int menuId) {
         items.remove(menuId);
     }
+
+
+    public int getTotalQuantity() {
+        int total = 0;
+        for (CartItem item : items.values()) total += item.getQuantity();
+        return total;
+    }
+
+    public double getItemTotal() {
+        double total = 0;
+        for (CartItem item : items.values()) total += item.getPrice() * item.getQuantity();
+        return total;
+    }
 }

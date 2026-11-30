@@ -116,7 +116,7 @@
             </a>
             <div class="nav-links">
                 <a href="restaurant">Home</a>
-                <a href="offers.html">Offers</a>
+                <a href="offers.jsp">Offers</a>
                 <a href="help.html">Help</a>
                 <a class="current" href="privacy.html" aria-current="page">Privacy</a>
             </div>
@@ -168,25 +168,26 @@
                             <li><strong>Account details:</strong> registration asks for your name, email address, password, delivery address, and account role. Account records are stored through the application’s user data layer.</li>
                             <li><strong>Password:</strong> the registration code hashes the password with BCrypt before saving it. The login code checks the password against that hash and removes the password value from the signed-in user session.</li>
                             <li><strong>Cart details:</strong> cart items and quantities are held in the server session while you use the cart.</li>
-                            <li><strong>Delivery location:</strong> you may type a location or choose a suggested Bengaluru area. If you select “Use my current location,” your browser asks for permission; the page stores the resulting rounded coordinates in your browser’s local storage.</li>
+                            <li><strong>Delivery location:</strong> if you choose “Use my current location,” your browser asks for permission and the coordinates are sent to OpenStreetMap Nominatim to look up an address. The returned address is saved in that browser’s local storage; this page does not save the coordinates.</li>
                         </ul>
                     </section>
 
                     <section id="use">
                         <h2>How information is used</h2>
                         <p>Account details support registration, sign-in, and the profile experience. Session and cart information support the shopping flow. A selected delivery location is displayed in the restaurant-page header and remembered by that browser.</p>
-                        <p>The current project does not use a location service to look up an address or calculate restaurant delivery coverage. The location picker does not send your coordinates to a reverse-geocoding service.</p>
+                        <p>If you choose current location, the page uses the coordinates returned by your browser to request an address from OpenStreetMap Nominatim. The selected delivery address is displayed in the restaurant-page header and remembered by that browser. This lookup does not calculate restaurant delivery coverage.</p>
                     </section>
 
                     <section id="storage">
                         <h2>Browser storage and cookies</h2>
-                        <p>The delivery-location choice is saved in <strong>local storage</strong> on the device and browser where you selected it. It remains there until it is changed or browser site data is cleared. A location selected on one device is not automatically shared with another device.</p>
+                        <p>The selected delivery location is saved in <strong>local storage</strong> on the device and browser where you used the location picker. It remains there until changed or browser site data is cleared and is not automatically shared with another device. The page does not save the GPS coordinates.</p>
                         <p>The application uses a server session for sign-in and cart state. Your browser may use a session cookie to maintain that session. The current project does not include an advertising or analytics-cookie feature.</p>
                     </section>
 
                     <section id="sharing">
                         <h2>Sharing and external services</h2>
-                        <p>Account information is handled by the application and its configured database. The pages also request some fonts and food images from third-party services, including Google Fonts and Unsplash. Those services may receive standard connection information, such as your IP address and browser details, when your browser loads their resources; their own privacy policies apply.</p>
+                        <p>Account information is handled by the application and its configured database. The pages also request fonts, food images, animated food artwork, and payment-brand icons from third-party services, including Google Fonts, Unsplash, GIPHY, and Simple Icons. Those services may receive standard connection information, such as your IP address and browser details, when your browser loads their resources; their own privacy policies apply.</p>
+                        <p>If you select “Use my current location,” your browser’s coordinates are sent to OpenStreetMap Nominatim to return nearby address details. OpenStreetMap receives the coordinates and standard connection information for that request. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation privacy policy</a>.</p>
                         <p>The current code does not show a connected payment processor or an advertising network. If the application is deployed with additional hosting, analytics, payment, or delivery providers, the operator should identify those providers here before collecting real customer data.</p>
                     </section>
 
@@ -199,7 +200,7 @@
                     <section id="choices">
                         <h2>Your choices</h2>
                         <ul>
-                            <li>You can decline the browser’s location request and enter a location manually instead.</li>
+                            <li>You can decline the browser’s location request or leave the default delivery location unchanged.</li>
                             <li>You can change the selected location from the “Delivering to” control or clear it from your browser’s site storage.</li>
                             <li>You can choose not to create an account. Account features require registration and sign-in.</li>
                         </ul>

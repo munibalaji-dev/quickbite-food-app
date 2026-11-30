@@ -128,28 +128,14 @@
         .location-dialog-intro { margin: 7px 0 19px; color: var(--mut); font-size: 13px; line-height: 1.6; }
         .location-close { width: 36px; height: 36px; flex: 0 0 auto; border: 1px solid var(--bd); border-radius: 11px; color: var(--ink); background: white; font-size: 21px; line-height: 1; }
         .location-close:hover { color: var(--pri); background: var(--pri-l); }
-        .location-form { display: flex; gap: 9px; }
-        .location-input-wrap { position: relative; flex: 1; min-width: 0; }
-        .location-input-wrap::before { position: absolute; top: 50%; left: 14px; color: var(--mut); content: "⌕"; font-size: 20px; transform: translateY(-53%); }
-        .location-input { width: 100%; height: 48px; padding: 0 13px 0 40px; border: 1px solid var(--bd); border-radius: 11px; color: var(--ink); background: #fff; outline: 0; font-size: 13px; }
-        .location-input:focus { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(255,82,0,.12); }
-        .location-submit { flex: 0 0 auto; padding: 0 15px; border: 0; border-radius: 11px; color: white; background: var(--pri); font-size: 12px; font-weight: 700; }
-        .location-submit:hover { background: #e84900; }
-        .location-current { display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 12px; padding: 13px; border: 1px solid #f3e7df; border-radius: 12px; color: var(--ink); background: #fffaf7; text-align: left; }
+        .location-current { display: flex; align-items: center; gap: 11px; width: 100%; padding: 13px; border: 1px solid #f3e7df; border-radius: 12px; color: var(--ink); background: #fffaf7; text-align: left; }
         .location-current:hover { border-color: #ffc9ad; background: #fff5ee; }
         .current-icon { width: 36px; height: 36px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 11px; color: var(--pri); background: var(--pri-l); font-size: 19px; }
         .location-current strong, .location-current small { display: block; }
         .location-current strong { font-size: 13px; }
-        .location-current small { margin-top: 3px; color: var(--mut); font-size: 11px; }
-        .suggestion-heading { margin: 22px 0 9px; color: var(--mut); font-size: 11px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
-        .location-suggestions { display: grid; gap: 5px; }
-        .location-suggestion { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 9px; border: 0; border-radius: 10px; color: var(--ink); background: white; text-align: left; }
-        .location-suggestion:hover { background: #faf7f5; }
-        .suggestion-pin { width: 30px; color: var(--pri); text-align: center; font-size: 17px; }
-        .location-suggestion strong, .location-suggestion small { display: block; }
-        .location-suggestion strong { font-size: 12px; }
-        .location-suggestion small { margin-top: 3px; color: var(--mut); font-size: 10px; }
-        .location-empty { display: none; padding: 13px 8px; color: var(--mut); font-size: 12px; }
+        .location-current small { margin-top: 3px; color: var(--mut); font-size: 11px; line-height: 1.45; }
+        .geocode-note { margin: 12px 0 0; color: var(--mut); font-size: 10px; line-height: 1.5; }
+        .geocode-note a { color: var(--pri); text-decoration: underline; }
         .location-status { min-height: 18px; margin: 12px 0 0; color: var(--mut); font-size: 11px; line-height: 1.5; }
         .location-status.error { color: #b42318; }
         body.location-open { overflow: hidden; }
@@ -346,7 +332,7 @@
                 <span class="location-icon" aria-hidden="true">&#8982;</span>
                 <span class="location-details">
                     <strong>Delivering to</strong>
-                    <span id="deliveryLocation">Bengaluru, Karnataka</span>
+                    <span id="deliveryLocation">Select current location</span>
                 </span>
                 <span class="location-chevron" aria-hidden="true">&#9662;</span>
             </button>
@@ -355,12 +341,15 @@
             <div class="nav-menu">
                 <a href="<%= home %>" class="nav-item active">Home</a>
                 <a href="#restaurants" class="nav-item">Restaurants</a>
-                <a href="offers.html" class="nav-item">Offers</a>
+                <a href="offers.jsp" class="nav-item">Offers</a>
                 <a href="help.html" class="nav-item">Help</a>
-                <a href="cart.html" class="nav-item">Cart<span class="cart-count">0</span></a>
+                <a href="cart.jsp" class="nav-item">Cart<span class="cart-count">0</span></a>
                 <% if (loggedUser == null) { %>
                     <a href="login.html" class="signin-button">Sign In</a>
                 <% } else { %>
+                   <% if (loggedUser.getRole() == com.baluuu.quickbite.models.Role.ADMIN) { %>
+                       <a href="<%= request.getContextPath() %>/admin" class="nav-item">Admin dashboard</a>
+                   <% } %>
                     <a href="profile.jsp" class="nav-item">Hi <%= loggedUser.getName() %></a>
                     <a href="logout" class="signin-button">Logout</a>
                 <% } %>
@@ -374,43 +363,15 @@
             <div class="location-dialog-head">
                 <div>
                     <h2 id="locationTitle">Choose your location</h2>
-                    <p class="location-dialog-intro">Set a delivery area on this device. Choose a Bengaluru area or enter your location.</p>
+                    <p class="location-dialog-intro">Use your current location to find your delivery address.</p>
                 </div>
                 <button type="button" class="location-close" id="locationClose" aria-label="Close location picker">&times;</button>
             </div>
-            <form class="location-form" id="locationForm">
-                <div class="location-input-wrap">
-                    <input class="location-input" id="locationSearch" type="search" autocomplete="street-address"
-                           placeholder="Search area, street or pincode" aria-label="Search or enter a delivery location">
-                </div>
-                <button class="location-submit" type="submit">Set location</button>
-            </form>
             <button type="button" class="location-current" id="useCurrentLocation">
                 <span class="current-icon" aria-hidden="true">&#10148;</span>
-                <span><strong>Use my current location</strong><small>Uses your browser's location permission; coordinates stay on this device.</small></span>
+                <span><strong>Use my current location</strong><small>Allow location access to find your address. Coordinates are sent to OpenStreetMap for lookup.</small></span>
             </button>
-            <h3 class="suggestion-heading">Popular in Bengaluru</h3>
-            <div class="location-suggestions" id="locationSuggestions">
-                <button type="button" class="location-suggestion" data-location="Indiranagar, Bengaluru">
-                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Indiranagar</strong><small>Bengaluru, Karnataka</small></span>
-                </button>
-                <button type="button" class="location-suggestion" data-location="Koramangala, Bengaluru">
-                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Koramangala</strong><small>Bengaluru, Karnataka</small></span>
-                </button>
-                <button type="button" class="location-suggestion" data-location="Whitefield, Bengaluru">
-                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Whitefield</strong><small>Bengaluru, Karnataka</small></span>
-                </button>
-                <button type="button" class="location-suggestion" data-location="Jayanagar, Bengaluru">
-                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Jayanagar</strong><small>Bengaluru, Karnataka</small></span>
-                </button>
-                <button type="button" class="location-suggestion" data-location="HSR Layout, Bengaluru">
-                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>HSR Layout</strong><small>Bengaluru, Karnataka</small></span>
-                </button>
-                <button type="button" class="location-suggestion" data-location="Malleshwaram, Bengaluru">
-                    <span class="suggestion-pin" aria-hidden="true">&#9906;</span><span><strong>Malleshwaram</strong><small>Bengaluru, Karnataka</small></span>
-                </button>
-            </div>
-            <div class="location-empty" id="locationEmpty">No matching areas. Enter your full location and select “Set location”.</div>
+            <p class="geocode-note">Address lookup by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
             <p class="location-status" id="locationStatus" role="status" aria-live="polite"></p>
         </section>
     </div>
@@ -618,7 +579,7 @@
                 <div class="brand-name">Quick<span>Bite</span></div>
                 <div class="footer-links">
                     <a href="<%= home %>">Home</a>
-                    <a href="offers.html">Offers</a>
+                    <a href="offers.jsp">Offers</a>
                     <a href="help.html">Help</a>
                     <a href="privacy.html">Privacy</a>
                     <a href="terms.html">Terms</a>
@@ -644,16 +605,24 @@
         // DELIVERY LOCATION
         const locationTrigger = $("locationTrigger");
         const locationDialog = $("locationDialog");
-        const locationInput = $("locationSearch");
         const locationStatus = $("locationStatus");
-        const locationOptions = [...document.querySelectorAll(".location-suggestion")];
         const locationStorageKey = "quickbite.deliveryLocation";
 
         try {
             const savedLocation = localStorage.getItem(locationStorageKey);
-            if (savedLocation) $("deliveryLocation").textContent = savedLocation;
+            if (savedLocation && /^Near me\s*\(/i.test(savedLocation)) {
+                localStorage.removeItem(locationStorageKey);
+            } else if (savedLocation) {
+                $("deliveryLocation").textContent = savedLocation;
+            }
         } catch (error) {
             console.warn("Could not restore the saved delivery location.", error);
+            setLocationStatus("The saved delivery location could not be restored in this browser.", true);
+        }
+
+        function setLocationStatus(message, isError) {
+            locationStatus.textContent = message;
+            locationStatus.classList.toggle("error", Boolean(isError));
         }
 
         function closeLocationPicker() {
@@ -663,48 +632,12 @@
             locationTrigger.focus();
         }
 
-        function saveDeliveryLocation(value) {
-            const location = value.trim().replace(/\s+/g, " ");
-            if (!location) {
-                locationStatus.textContent = "Enter a location or choose one of the suggested areas.";
-                locationStatus.classList.add("error");
-                locationInput.focus();
-                return;
-            }
-
-            $("deliveryLocation").textContent = location;
-            try {
-                localStorage.setItem(locationStorageKey, location);
-                locationStatus.textContent = "Delivery location saved on this device.";
-                locationStatus.classList.remove("error");
-            } catch (error) {
-                console.warn("Could not save the delivery location.", error);
-                locationStatus.textContent = "Location selected for this visit, but could not be saved in this browser.";
-                locationStatus.classList.add("error");
-            }
-            closeLocationPicker();
-        }
-
-        function filterLocationOptions() {
-            const query = locationInput.value.trim().toLowerCase();
-            let visible = 0;
-            locationOptions.forEach(option => {
-                const matches = !query || option.dataset.location.toLowerCase().includes(query);
-                option.hidden = !matches;
-                if (matches) visible++;
-            });
-            $("locationEmpty").style.display = visible ? "none" : "block";
-        }
-
         locationTrigger.addEventListener("click", () => {
-            locationStatus.textContent = "";
-            locationStatus.classList.remove("error");
-            locationInput.value = "";
-            filterLocationOptions();
+            setLocationStatus("", false);
             locationDialog.hidden = false;
             document.body.classList.add("location-open");
             locationTrigger.setAttribute("aria-expanded", "true");
-            locationInput.focus();
+            $("useCurrentLocation").focus();
         });
         $("locationClose").addEventListener("click", closeLocationPicker);
         locationDialog.addEventListener("click", event => {
@@ -717,7 +650,8 @@
                 return;
             }
             if (event.key === "Tab") {
-                const focusable = [...locationDialog.querySelectorAll("button:not(:disabled), input:not(:disabled)")];
+                const focusable = [...locationDialog.querySelectorAll("button:not(:disabled), input:not(:disabled)")]
+                    .filter(element => element.offsetParent !== null);
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
                 if (event.shiftKey && document.activeElement === first) {
@@ -729,38 +663,78 @@
                 }
             }
         });
-        locationInput.addEventListener("input", filterLocationOptions);
-        $("locationForm").addEventListener("submit", event => {
-            event.preventDefault();
-            saveDeliveryLocation(locationInput.value);
-        });
-        locationOptions.forEach(option => {
-            option.addEventListener("click", () => saveDeliveryLocation(option.dataset.location));
-        });
+
+        function reverseGeocode(latitude, longitude) {
+            const query = new URLSearchParams({
+                format: "jsonv2",
+                addressdetails: "1",
+                zoom: "18",
+                lat: String(latitude),
+                lon: String(longitude)
+            });
+            return fetch("https://nominatim.openstreetmap.org/reverse?" + query.toString(), {
+                headers: { "Accept": "application/json" }
+            }).then(response => {
+                if (!response.ok) throw new Error("Address lookup service returned " + response.status);
+                return response.json();
+            }).then(result => {
+                if (!result.address) throw new Error("No address details were returned.");
+                return result;
+            });
+        }
+
+        function formatDeliveryLocation(result) {
+            const address = result.address;
+            const parts = [
+                address.house_number,
+                address.road,
+                address.neighbourhood || address.suburb || address.quarter || address.residential || address.village,
+                address.city || address.town || address.municipality,
+                address.state,
+                address.postcode
+            ].filter((value, index, values) => value && values.indexOf(value) === index);
+            return parts.join(", ") || result.display_name || "";
+        }
+
+        function saveDeliveryLocation(result) {
+            const location = formatDeliveryLocation(result);
+            if (!location) throw new Error("No address details were returned.");
+
+            $("deliveryLocation").textContent = location;
+            try {
+                localStorage.setItem(locationStorageKey, location);
+                closeLocationPicker();
+            } catch (error) {
+                console.warn("Could not save the delivery location.", error);
+                setLocationStatus("Location is set for this visit, but could not be saved in this browser.", true);
+            }
+        }
+
         $("useCurrentLocation").addEventListener("click", event => {
             const button = event.currentTarget;
             if (!navigator.geolocation) {
-                locationStatus.textContent = "Your browser does not support current location. Enter an area or choose a suggestion.";
-                locationStatus.classList.add("error");
+                setLocationStatus("Your browser does not support current location.", true);
                 return;
             }
             button.disabled = true;
-            locationStatus.textContent = "Requesting your location permission...";
-            locationStatus.classList.remove("error");
+            setLocationStatus("Requesting location permission...", false);
             navigator.geolocation.getCurrentPosition(position => {
-                button.disabled = false;
-                const latitude = position.coords.latitude.toFixed(4);
-                const longitude = position.coords.longitude.toFixed(4);
-                saveDeliveryLocation("Near me (" + latitude + ", " + longitude + ")");
+                setLocationStatus("Looking up the address near your location...", false);
+                reverseGeocode(position.coords.latitude, position.coords.longitude)
+                    .then(saveDeliveryLocation)
+                    .catch(error => {
+                        console.warn("Could not look up the address for the current location.", error);
+                        setLocationStatus("Could not look up an address. Please try again.", true);
+                    })
+                    .finally(() => { button.disabled = false; });
             }, error => {
                 button.disabled = false;
                 const messages = {
-                    1: "Location permission was denied. You can enter an area or choose a suggestion instead.",
-                    2: "Your location could not be determined. Try again or choose a suggested area.",
-                    3: "Finding your location timed out. Try again or choose a suggested area."
+                    1: "Location permission was denied. Allow location access and try again.",
+                    2: "Your location could not be determined. Please try again.",
+                    3: "Finding your location timed out. Please try again."
                 };
-                locationStatus.textContent = messages[error.code] || "Could not get your location. Please choose or enter an area.";
-                locationStatus.classList.add("error");
+                setLocationStatus(messages[error.code] || "Could not get your location. Please try again.", true);
             }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
         });
 

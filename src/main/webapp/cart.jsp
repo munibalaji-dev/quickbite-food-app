@@ -183,41 +183,17 @@
 
         .brand-name span { color: var(--pri); }
 
-        .location-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            margin-left: 18px;
-            min-width: 0;
-        }
-
-        .location-icon {
-            color: var(--pri);
-            font-size: 23px;
-        }
-
-        .location-details {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .location-details strong {
-            font-size: 13px;
-            border-bottom: 2px solid var(--pri);
-            width: fit-content;
-        }
-
-        .location-details span {
-            font-size: 12px;
-            color: var(--mut);
-        }
+        .food-ticker { flex: 1; min-width: 90px; max-width: 290px; margin-left: 12px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .food-ticker-track { display: flex; width: max-content; gap: 8px; animation: foodTicker 28s linear infinite; will-change: transform; }
+        .food-ticker:hover .food-ticker-track { animation-play-state: paused; }
+        .food-ticker img { width: 48px; height: 44px; flex: 0 0 auto; border: 1px solid rgba(255,82,0,.15); border-radius: 11px; object-fit: cover; box-shadow: 0 4px 12px rgba(23,18,31,.12); }
+        @keyframes foodTicker { to { transform: translateX(-50%); } }
 
         .nav-menu {
             display: flex;
             align-items: center;
             gap: 24px;
+            margin-left: auto;
         }
 
         .nav-item {
@@ -833,10 +809,11 @@
                 gap: 12px;
             }
 
-            .location-box { margin-left: auto; flex: initial; }
+            .food-ticker { max-width: none; margin-left: 0; }
 
             .nav-menu {
                 width: 100%;
+                margin-left: 0;
                 justify-content: space-between;
                 padding-top: 12px;
                 border-top: 1px solid #eee;
@@ -905,17 +882,32 @@
                 <div class="brand-name">Quick<span>Bite</span></div>
             </a>
 
-            <div class="location-box">
-                <div class="location-icon">&#8982;</div>
-                <div class="location-details">
-                    <strong>Delivering to</strong>
-                    <span>Bengaluru, Karnataka</span>
+            <div class="food-ticker" aria-hidden="true">
+                <div class="food-ticker-track">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=120&amp;q=70" alt="">
                 </div>
             </div>
 
             <div class="nav-menu">
                 <a href="<%= request.getContextPath() %>/restaurant" class="nav-item">Home</a>
-                <a href="offers.html" class="nav-item">Offers</a>
+                <a href="offers.jsp" class="nav-item">Offers</a>
                 <a href="help.html" class="nav-item">Help</a>
 
                 <a href="<%= request.getContextPath() %>/cart.jsp" class="nav-item active">
@@ -928,6 +920,9 @@
 
                 <% } else { %>
 
+                    <% if (loggedUser.getRole() == com.baluuu.quickbite.models.Role.ADMIN) { %>
+                        <a href="<%= request.getContextPath() %>/admin" class="nav-item">Admin dashboard</a>
+                    <% } %>
                     <a href="profile.jsp" class="nav-item">
                         Hi, <%= loggedUser.getName() %>
                     </a>
@@ -1037,23 +1032,6 @@
                     <%
                         // Keep this CartItem variable for your loop.
                         CartItem cartItem = null;
-
-                        /*
-                         * WRITE YOUR FOR LOOP HERE.
-                         *
-                         * Loop through:
-                         * cart.getItems().values()
-                         *
-                         * Inside the loop:
-                         * cartItem = one CartItem from the collection.
-                         *
-                         * Use these getters:
-                         * getMenuId()
-                         * getRestaurantId()
-                         * getItemName()
-                         * getPrice()
-                         * getQuantity()
-                         */
                     %>
 
                     <%-- START: ONE CART ITEM --%>
@@ -1317,10 +1295,10 @@
                     from the session instead of expecting cart JSON.
                 -->
                 <form method="post"
-                      action="<%= request.getContextPath() %>/placeOrder">
+                      action="<%= request.getContextPath() %>/checkout.jsp">
 
                     <button class="pay" type="submit">
-                        Place order &rarr;
+                        Proceed to checkout &rarr;
                     </button>
 
                 </form>

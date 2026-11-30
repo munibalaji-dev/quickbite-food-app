@@ -8,6 +8,7 @@ public interface OrderItemDAO {
 
     void addOrderItem(OrderItem orderItem);
     OrderItem getOrderItemById(int id);
+    List<OrderItem> getOrderItemsByOrderId(int orderId);
     void updateOrderItem(OrderItem orderItem);
     void deleteOrderItem(int id);
     List<OrderItem> getAllOrderItems();

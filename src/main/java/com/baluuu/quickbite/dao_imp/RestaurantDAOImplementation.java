@@ -15,18 +15,18 @@ public class RestaurantDAOImplementation implements RestaurantDAO {
 
     @Override
     public void addRestaurant(Restaurant restaurant) {
-        String INSERT_QUERY = "INSERT INTO RESTAURANT (name, cuisineType, deliveryTime, address, adminUserId, rating, isActive, imagePath) values(?, ?, ?, ?, ?, ?, ?)";
+        String INSERT_QUERY = "INSERT INTO RESTAURANT (name, cuisineType, deliveryTime, address, adminUserId, rating, isActive, imagePath) values(?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(INSERT_QUERY);
+        try (PreparedStatement preparedStatement = connection.prepareStatement(INSERT_QUERY)) {
             preparedStatement.setString(1, restaurant.getName());
             preparedStatement.setString(2, restaurant.getCuisineType());
-            preparedStatement.setTimestamp(3, new Timestamp(System.currentTimeMillis()));
+            preparedStatement.setTimestamp(3, restaurant.getDeliveryTime() == null
+                    ? new Timestamp(System.currentTimeMillis()) : restaurant.getDeliveryTime());
             preparedStatement.setString(4, restaurant.getAddress());
             preparedStatement.setInt(5, restaurant.getAdminUserId());
-            preparedStatement.setDouble(5, restaurant.getRating());
-            preparedStatement.setBoolean(6, restaurant.isActive());
-            preparedStatement.setString(7, restaurant.getImagePath());
+            preparedStatement.setDouble(6, restaurant.getRating());
+            preparedStatement.setBoolean(7, restaurant.isActive());
+            preparedStatement.setString(8, restaurant.getImagePath());
 
             preparedStatement.executeUpdate();
 
@@ -77,22 +77,16 @@ public class RestaurantDAOImplementation implements RestaurantDAO {
     }
     @Override
     public void updateRestaurant(Restaurant restaurant) {
-
-        // In Updating the restaurant we select a particular field and set data to it using setter but here we get that value and set into prep stmt but other values are overriding with its actual values.
-        String UPDATE_QUERY = "UPDATE RESTAURANT SET name = ?, cuisineType = ?, deliveryTime = ?, address = ?, adminUserId = ?, rating = ?, isActive = ?, imagePath = ? where id = ?";
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_QUERY);
+        String UPDATE_QUERY = "UPDATE RESTAURANT SET name = ?, cuisineType = ?, address = ?, adminUserId = ?, rating = ?, isActive = ?, imagePath = ? where id = ?";
+        try (PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_QUERY)) {
             preparedStatement.setString(1, restaurant.getName());
             preparedStatement.setString(2, restaurant.getCuisineType());
-            preparedStatement.setTimestamp(3, new Timestamp(System.currentTimeMillis()));
-            preparedStatement.setString(4, restaurant.getAddress());
-            preparedStatement.setInt(5, restaurant.getAdminUserId());
+            preparedStatement.setString(3, restaurant.getAddress());
+            preparedStatement.setInt(4, restaurant.getAdminUserId());
             preparedStatement.setDouble(5, restaurant.getRating());
             preparedStatement.setBoolean(6, restaurant.isActive());
             preparedStatement.setString(7, restaurant.getImagePath());
-
             preparedStatement.setInt(8, restaurant.getId());
-
 
             preparedStatement.executeUpdate();
         } catch (SQLException e) {

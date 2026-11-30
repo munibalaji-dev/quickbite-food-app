@@ -27,12 +27,13 @@ public class RegisterServlet extends HttpServlet {
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         String address = req.getParameter("address");
-        Role role = Role.valueOf(req.getParameter("role"));
+        Role role = Role.USER;
 
 
         String hashpw = BCrypt.hashpw(password, BCrypt.gensalt());
 
         User user = new User(name, email, hashpw, address, role);
+
 
         UserDAO userDAO = new UserDAOImplementation();
 
@@ -43,15 +44,21 @@ public class RegisterServlet extends HttpServlet {
             // Load the saved user so it has its real id (and createdAt, etc.)
             User savedUser = userDAO.getUserByEmail(email);
 
-            // never keep the password in the session
-            savedUser.setPassword(null);
 
-            HttpSession session = req.getSession();
-            session.setAttribute("loggedUser", savedUser);
+            if(savedUser != null) {
+                // never keep the password in the session
+                savedUser.setPassword(null);
 
-            resp.sendRedirect(req.getContextPath() + "/restaurant");
+                HttpSession session = req.getSession();
+                session.setAttribute("loggedUser", savedUser);
 
-//            resp.sendRedirect("restaurant");
+                resp.sendRedirect(req.getContextPath() + "/restaurant");
+
+                resp.sendRedirect(req.getContextPath()+"restaurant");
+            }
+            else{
+                resp.sendRedirect("register.html?error=Registration successful, but login failed");
+            }
         }
         else{
             PrintWriter writer = resp.getWriter();

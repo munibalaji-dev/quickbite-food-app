@@ -25,6 +25,13 @@ public class Order {
         this.paymentMethod = paymentMethod;
     }
 
+    public Order(int userId, int restaurantId, double totalAmount, Status status, PaymentMethod paymentMethod) {
+        this.userId = userId;
+        this.restaurantId = restaurantId;
+        this.totalAmount = totalAmount;
+        this.status = status;
+        this.paymentMethod = paymentMethod;
+    }
 
     public Order(int id, int userId, int restaurantId, Timestamp orderDate, double totalAmount, Status status, PaymentMethod paymentMethod) {
         this.id = id;

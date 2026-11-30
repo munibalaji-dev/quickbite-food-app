@@ -70,18 +70,16 @@ public class MenuDAOImplementation implements MenuDAO {
 
     @Override
     public void updateMenu(Menu menu) {
-        String UPDATE_QUERY = "UPDATE MENU SET itemName = ?, description = ?, price = ?, isAvailable = ?, imagePath = ? WHERE id = ?";
+        String UPDATE_QUERY = "UPDATE MENU SET restaurantId = ?, itemName = ?, description = ?, price = ?, isAvailable = ?, imagePath = ? WHERE id = ?";
 
-        try {
-            PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_QUERY);
-            preparedStatement.setString(1, menu.getItemName());
-            preparedStatement.setString(2, menu.getDescription());
-            preparedStatement.setDouble(3, menu.getPrice());
-            preparedStatement.setBoolean(4, menu.isAvailable());
-//            preparedStatement.setString(5, menu.getCategory());
-            preparedStatement.setString(5, menu.getImagePath());
-
-            preparedStatement.setInt(6, menu.getId());
+        try (PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_QUERY)) {
+            preparedStatement.setInt(1, menu.getRestaurantId());
+            preparedStatement.setString(2, menu.getItemName());
+            preparedStatement.setString(3, menu.getDescription());
+            preparedStatement.setDouble(4, menu.getPrice());
+            preparedStatement.setBoolean(5, menu.isAvailable());
+            preparedStatement.setString(6, menu.getImagePath());
+            preparedStatement.setInt(7, menu.getId());
 
             preparedStatement.executeUpdate();
 

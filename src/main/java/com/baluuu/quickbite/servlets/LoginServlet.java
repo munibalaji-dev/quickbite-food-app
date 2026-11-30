@@ -2,6 +2,7 @@ package com.baluuu.quickbite.servlets;
 
 import com.baluuu.quickbite.dao_Interfaces.UserDAO;
 import com.baluuu.quickbite.dao_imp.UserDAOImplementation;
+import com.baluuu.quickbite.models.Role;
 import com.baluuu.quickbite.models.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -42,7 +43,17 @@ public class LoginServlet extends HttpServlet {
                 HttpSession session = req.getSession();
                 session.setAttribute("loggedUser", userByEmail);
 
-                resp.sendRedirect(req.getContextPath() + "/restaurant");
+//                resp.sendRedirect(req.getContextPath() + "/restaurant");
+
+                if (userByEmail.getRole() == Role.ADMIN) {
+                    resp.sendRedirect(req.getContextPath() + "/admin");
+                }
+                else if (userByEmail.getRole() == Role.USER) {
+                    resp.sendRedirect(req.getContextPath() + "/restaurant");
+                }
+                else if (userByEmail.getRole() == Role.DELIVERY_AGENT) {
+                    resp.sendRedirect(req.getContextPath() + "/delivery");
+                }
             }
             else{
                 PrintWriter writer = resp.getWriter();

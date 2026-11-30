@@ -54,6 +54,25 @@ public class OrderItemDAOImplementation implements OrderItemDAO {
         return orderItem;
     }
 
+    @Override
+    public List<OrderItem> getOrderItemsByOrderId(int orderId) {
+        List<OrderItem> orderItems = new ArrayList<>();
+        String query = "SELECT * FROM ORDERITEM WHERE orderId = ?";
+
+        try (PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+            preparedStatement.setInt(1, orderId);
+
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    orderItems.add(getOrderItemResultSet(resultSet));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return orderItems;
+    }
+
     private OrderItem getOrderItemResultSet(ResultSet resultSet) throws SQLException{
         OrderItem orderItem = null;
 

@@ -39,37 +39,21 @@ public class CartServlet extends HttpServlet {
 
         if(action.equals("add")){
 
-            System.out.println("Item Added ");
+
             addItemToCart(cart, req);
         }
         else if (action.equals("update")){
 
-            System.out.println("Item Updated");
+
             updateItemInCart(cart, req);
         }
         else if (action.equals("delete")){
-            System.out.println("Item Deleted");
+
             deleteCartItem(cart, req);
         }
 
-//
-//        resp.sendRedirect("cart.jsp");
 
-//        resp.sendRedirect(req.getContextPath() + "/cart.jsp");
-
-        String returnTo = req.getParameter("returnTo");
-
-        if ("menu".equals(returnTo)) {
-
-            resp.sendRedirect(
-                    req.getContextPath() + "/menu?restaurantId=" + newRestaurantId
-            );
-
-        } else {
-
-            resp.sendRedirect(req.getContextPath() + "/cart.jsp");
-
-        }
+        resp.sendRedirect(req.getContextPath() + "/cart.jsp");
 
     }
     private void addItemToCart(Cart cart, HttpServletRequest req){
@@ -78,6 +62,9 @@ public class CartServlet extends HttpServlet {
         HttpSession session = req.getSession();
 
         int menuId = Integer.parseInt(req.getParameter("menuId"));
+
+        session.setAttribute("menuId", menuId);
+
         int quantity = Integer.parseInt(req.getParameter("quantity"));
 
         MenuDAO menuDAO = new MenuDAOImplementation();
@@ -113,3 +100,9 @@ public class CartServlet extends HttpServlet {
         cart.deleteItem(menuId);
     }
 }
+
+
+
+
+
+
